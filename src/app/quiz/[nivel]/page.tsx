@@ -21,7 +21,6 @@ export default async function QuizPage({ params }: PageProps) {
 
   const preguntasRaw = await prisma.pregunta.findMany({
     where: { activa: true, nivel: nivel as any },
-    take: 15,
     orderBy: { id: 'asc' },
   })
 
