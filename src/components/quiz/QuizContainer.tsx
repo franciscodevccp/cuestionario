@@ -130,6 +130,7 @@ export function QuizContainer({ nivel, preguntas }: QuizContainerProps) {
           preguntaActual={index + 1}
           total={preguntas.length}
           puntaje={puntaje}
+          onHome={() => router.push('/')}
         />
 
         <AnimatePresence mode="wait">

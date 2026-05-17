@@ -2,22 +2,32 @@
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { Badge } from '@/components/ui/Badge'
 import { nivelLabel } from '@/lib/utils'
-import { Trophy, Zap } from 'lucide-react'
+import { Trophy, Home } from 'lucide-react'
 
 interface QuizHeaderProps {
   nivel: string
   preguntaActual: number
   total: number
   puntaje: number
+  onHome: () => void
 }
 
-export function QuizHeader({ nivel, preguntaActual, total, puntaje }: QuizHeaderProps) {
+export function QuizHeader({ nivel, preguntaActual, total, puntaje, onHome }: QuizHeaderProps) {
   const variant = nivel === 'FACIL' ? 'facil' : nivel === 'INTERMEDIO' ? 'intermedio' : 'dificil'
 
   return (
     <div className="w-full max-w-2xl mx-auto mb-6">
       <div className="flex items-center justify-between mb-3">
-        <Badge variant={variant}>{nivelLabel(nivel)}</Badge>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={onHome}
+            className="flex items-center gap-1.5 text-slate-500 hover:text-slate-300 transition-colors text-xs"
+          >
+            <Home size={14} />
+            Inicio
+          </button>
+          <Badge variant={variant}>{nivelLabel(nivel)}</Badge>
+        </div>
         <div className="flex items-center gap-4">
           <span className="text-slate-400 text-sm">
             {preguntaActual}/{total}
