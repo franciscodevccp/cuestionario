@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Nivel {
+  FACIL
+  INTERMEDIO
+  DIFICIL
+}
+
+enum TipoPregunta {
+  ALTERNATIVA
+  ESCRIBIR
+  ORDENAR
+  COMPLETAR
+  VERDADERO_FALSO
+}
+
+enum Tema {
+  CONCEPTOS_BASICOS
+  SUBNETTING
+  PACKET_TRACER
+  COMANDOS_IOS
+  ENRUTAMIENTO_ESTATICO
+  VERIFICACION
+  TROUBLESHOOTING
+}
+
+model Pregunta {
+  id          Int                @id @default(autoincrement())
+  tema        Tema
+  nivel       Nivel
+  tipo        TipoPregunta
+  enunciado   String             @db.Text
+  pista       String?            @db.Text
+  explicacion String             @db.Text
+  puntos      Int                @default(10)
+  opciones    Json?
+  respuesta   String             @db.Text
+  activa      Boolean            @default(true)
+  createdAt   DateTime           @default(now())
+  respuestas  RespuestaUsuario[]
+
+  @@index([nivel, tema])
+}
+
+model SesionQuiz {
+  id             Int                @id @default(autoincrement())
+  nombre         String?
+  nivel          Nivel
+  puntaje        Int                @default(0)
+  total          Int
+  completada     Boolean            @default(false)
+  tiempoSegundos Int?
+  createdAt      DateTime           @default(now())
+  respuestas     RespuestaUsuario[]
+}
+
+model RespuestaUsuario {
+  id             Int        @id @default(autoincrement())
+  sesionId       Int
+  preguntaId     Int
+  respuestaDada  String     @db.Text
+  correcta       Boolean
+  tiempoSegundos Int?
+  createdAt      DateTime   @default(now())
+  sesion         SesionQuiz @relation(fields: [sesionId], references: [id])
+  pregunta       Pregunta   @relation(fields: [preguntaId], references: [id])
+}
