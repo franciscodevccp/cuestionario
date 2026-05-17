@@ -35,14 +35,30 @@ export function FeedbackCard({ correcta, respuestaCorrecta, explicacion, puntos,
               {correcta ? `¡Correcto! +${puntos} pts` : 'Incorrecto'}
             </p>
           </div>
-          {!correcta && (
-            <p className="text-slate-300 text-sm mb-2">
-              Respuesta correcta:{' '}
-              <code className="bg-slate-700 px-1.5 py-0.5 rounded text-cyan-300 text-xs font-mono">
-                {respuestaCorrecta}
-              </code>
-            </p>
-          )}
+          {!correcta && (() => {
+            let parsed: string[] | null = null
+            try { parsed = JSON.parse(respuestaCorrecta); if (!Array.isArray(parsed)) parsed = null } catch {}
+            return parsed ? (
+              <div className="mb-2">
+                <p className="text-slate-300 text-sm mb-1">Respuesta correcta:</p>
+                <ol className="space-y-1">
+                  {parsed.map((cmd, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <span className="text-slate-500 text-xs w-5 text-right shrink-0">{i + 1}.</span>
+                      <code className="bg-slate-700 px-1.5 py-0.5 rounded text-cyan-300 text-xs font-mono">{cmd}</code>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : (
+              <p className="text-slate-300 text-sm mb-2">
+                Respuesta correcta:{' '}
+                <code className="bg-slate-700 px-1.5 py-0.5 rounded text-cyan-300 text-xs font-mono">
+                  {respuestaCorrecta}
+                </code>
+              </p>
+            )
+          })()}
           <p className="text-slate-400 text-sm">{explicacion}</p>
         </div>
       </div>
